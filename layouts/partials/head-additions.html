@@ -1,3 +1,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atma&display=swap" rel="stylesheet">
+{{- if eq .Section "race" -}}
+  {{- $car := partial "race-car.html" . -}}
+  {{- $shareCode := .Params.share_code | default "" -}}
+  {{- $description := printf "Car: %s | Share code: %s" $car $shareCode -}}
+  {{- $carImage := .Params.car_image | default "unknown-car.png" -}}
+  {{- if not (fileExists (printf "static/images/%s" $carImage)) -}}
+    {{- $carImage = "unknown-car.png" -}}
+  {{- end -}}
+  {{- $carImageURL := absURL (printf "images/%s" $carImage) -}}
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:image" content="{{ $carImageURL }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $carImageURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+{{- end -}}

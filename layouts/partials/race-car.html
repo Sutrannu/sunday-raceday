@@ -1,0 +1,12 @@
+{{- $car := .Params.car -}}
+{{- if not $car -}}
+  {{- $allCars := .Site.Data.fh6cars -}}
+  {{- if eq .Params.game "fh5" -}}
+    {{- $allCars = .Site.Data.cars -}}
+  {{- end -}}
+  {{- $cars := where $allCars "id" .Params.car_id -}}
+  {{- with index $cars 0 -}}
+    {{- $car = printf "%v %s %s" .year .manufacturer .model -}}
+  {{- end -}}
+{{- end -}}
+{{- $car | markdownify | plainify -}}
