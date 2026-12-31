@@ -5,3 +5,5 @@ node_modules
 dist
 tmp
 themes
+csv-to-race.py
+new-races.csv
